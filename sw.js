@@ -1,4 +1,4 @@
-const V='tg-shell-v19',TILES='tg-tiles',LIBS='tg-libs',MEDIA='tg-media';
+const V='tg-shell-v20',TILES='tg-tiles',LIBS='tg-libs',MEDIA='tg-media';
 const SHELL=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','https://unpkg.com/leaflet@1.9.4/dist/leaflet.css','https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(c=>Promise.all(SHELL.map(u=>c.add(u).catch(()=>{})))))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>![V,TILES,LIBS,MEDIA].includes(x)).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
